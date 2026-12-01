@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Flow 語音／口音不符合預期怎麼處理｜社大 AI 漫劇實作課</title>
+<meta name="description" content="社大 AI 漫劇實作課：Google Flow 生成影片時語音、口音不符合預期（希望使用台灣口音）怎麼處理。網頁版教學投影片。">
+<meta name="theme-color" content="#2b2d33">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="progress" aria-hidden="true"><div id="bar"></div></div>
+<main id="stage">
+<div id="deck" aria-live="polite">
+
+<!-- ========== 1 封面 ========== -->
+<section class="slide hero" id="s1" data-title="封面">
+  <div class="g fill" style="--c:1.05fr 1fr;--gap:1.4em;--ai:stretch">
+    <div class="stack" style="justify-content:center;padding-bottom:2.2em">
+      <h1 class="hero-title">Google Flow 語音／口音<br>不符合預期怎麼處理</h1>
+      <p class="hero-sub desk-only">社大 AI 漫劇實作課·手機 App 版<br>台灣口音·短台詞·試聽驗收·後製配音</p>
+      <p class="hero-sub mob-only">社大 AI 漫劇實作課 · 手機 App 版<br>台灣口音 · 短台詞<br>試聽驗收 · 後製配音</p>
+      <div class="lecturer">講師 Lawrence Lin</div>
+    </div>
+    <div class="hero-photos">
+      <figure class="hero-main">
+        <div class="ph" style="--ar:4/3;--op:50% 30%"><img src="assets/img/classroom.webp" alt="教室裡三位學員一起看平板與筆電"></div>
+      </figure>
+      <figure class="hero-inset">
+        <div class="ph" style="--ar:3/4;--op:50% 20%"><img src="assets/img/lin-nightmarket.webp" alt="示範角色林曉晴站在夜市裡，穿芥末黃外套、背紅色斜背包"></div>
+        <figcaption>示範角色：林曉晴</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2 先講結論 ========== -->
+<section class="slide" id="s2" data-title="先講結論：沒有台灣口音開關">
+  <div class="g fill" style="--c:1fr 1.15fr;--gap:2em">
+    <div class="stack text-first" style="justify-content:center;--gap:.85em">
+      <h2 class="title">先講結論：<br>沒有台灣口音開關</h2>
+      <ul class="dots big">
+        <li>官方不保證中文對白、口音穩定</li>
+        <li>原生語音仍在改進，結果會跑掉</li>
+        <li>繁中提示可用，官方建議英文較穩</li>
+        <li>上傳的影片，不能在 Flow 改人聲</li>
+        <li>講得出中文 ≠ 穩定台灣口音</li>
+        <li>短台詞試 1～2 次，不行就後製</li>
+      </ul>
+    </div>
+    <div class="photo-col grow">
+      <div class="ph-fill" style="--op:55% 30%"><img src="assets/img/lin-listen.webp" alt="示範角色林曉晴戴耳機，正在試聽口音"></div>
+      <p class="caveat">示意照片：林曉晴戴耳機試聽口音<br>功能與按鈕以上課當天畫面為準</p>
+    </div>
+  </div>
+  <div class="pageno">2</div>
+</section>
+
+<!-- ========== 3 7 個方法 ========== -->
+<section class="slide" id="s3" data-title="7 個方法，照效果排">
+  <div class="s3-top">
+    <div class="stack text-first" style="--gap:.4em">
+      <h2 class="title">7 個方法，照效果排</h2>
+      <p class="sub" style="margin:0">越前面越省事 → 越後面越穩：先在 Flow 試，不行就後製</p>
+    </div>
+    <div class="photo-col">
+      <div class="ph" style="--ar:16/9;--op:50% 40%"><img src="assets/img/workflow-table.webp" alt="木桌上放著林曉晴的照片、筆記本、筆電與耳機"></div>
+    </div>
+  </div>
+  <div class="map8">
+    <div class="map-step">
+      <span class="n">01</span>
+      <h4>寫台灣口音</h4>
+      <p>提示詞寫明<br>短句 20 字內</p>
+    </div>
+    <div class="map-step h-y">
+      <span class="n y">02</span>
+      <h4>最多 2 版</h4>
+      <p>聽口音再挑<br>先用 360p</p>
+    </div>
+    <div class="map-step h-b">
+      <span class="n b">03</span>
+      <h4>@Voice</h4>
+      <p>多鏡頭用<br>同一把聲音</p>
+    </div>
+    <div class="map-step h-g">
+      <span class="n gn">04</span>
+      <h4>停手</h4>
+      <p>還是大陸腔<br>不再燒點數</p>
+    </div>
+    <div class="map-step">
+      <span class="n">05</span>
+      <h4>自己錄</h4>
+      <p>CapCut 配音<br>口音最準</p>
+    </div>
+    <div class="map-step h-y">
+      <span class="n y">06</span>
+      <h4>TTS 配音</h4>
+      <p>逐一試聽<br>挑台灣聲</p>
+    </div>
+    <div class="map-step h-b">
+      <span class="n b">07</span>
+      <h4>避開對嘴</h4>
+      <p>用旁白或<br>角色不開口</p>
+    </div>
+    <div class="map-step h-g">
+      <span class="n gn">08</span>
+      <h4>練習：口音驗收</h4>
+      <p>用測試句<br>聽口音</p>
+    </div>
+  </div>
+  <p class="hint-bar" style="margin-top:.6em">重點　①～③ 在 Flow 裡做，④ 是停損點，⑤～⑦ 靠後製；功能以上課當天畫面為準</p>
+  <div class="pageno">3</div>
+</section>
+
+<!-- ========== 4 誰在說 ========== -->
+<section class="slide" id="s4" data-title="方法 ①-1　先寫清楚「誰在說」">
+  <h2 class="title">方法 ①-1　先寫清楚「誰在說」</h2>
+  <p class="sub">先寫說話者的性別、年齡、音色、語氣，再寫台詞；Flow 沒有「選聲音」參數，描述就是主要方法</p>
+  <div class="eg-bar s4-eg mob-only">範例：林曉晴（24 歲台灣女生、溫柔偏輕快）用台灣口音國語說</div>
+  <div class="s4-grid">
+    <div class="s4-a">
+      <div class="s4-item">
+        <h4><span class="tag-pill c-o">性別</span></h4>
+        <p>寫清楚女生或男生<br>例：台灣女生</p>
+      </div>
+      <div class="s4-item">
+        <h4><span class="tag-pill c-b">音色</span></h4>
+        <p>聲音聽起來的感覺<br>例：溫柔、清亮</p>
+      </div>
+      <p class="s4-note">同一段聲音描述，每一鏡都照貼</p>
+    </div>
+    <div class="portrait">
+      <div class="ph" style="--ar:3/5;--op:50% 15%"><img src="assets/img/lin-fullbody.webp" alt="林曉晴全身照：芥末黃針織外套、白 T 恤、深藍直筒牛仔褲、白帆布鞋、紅色斜背包"></div>
+    </div>
+    <div class="s4-b">
+      <div class="s4-item">
+        <h4><span class="tag-pill c-y">年齡</span></h4>
+        <p>寫出大約歲數<br>例：24 歲</p>
+      </div>
+      <div class="s4-item">
+        <h4><span class="tag-pill c-g">語氣</span></h4>
+        <p>說話的情緒和速度<br>例：偏輕快、自然口語</p>
+      </div>
+      <div class="eg-bar desk-only">範例：林曉晴（24 歲台灣女生、溫柔偏輕快）用台灣口音國語說</div>
+    </div>
+  </div>
+  <div class="pageno">4</div>
+</section>
+
+<!-- ========== 5 台詞這樣寫 ========== -->
+<section class="slide" id="s5" data-title="方法 ①-2　台詞這樣寫">
+  <div class="g fill" style="--c:1fr 1.15fr;--gap:2em">
+    <div class="stack text-first" style="justify-content:center;--gap:.7em">
+      <h2 class="title">方法 ①-2<br>台詞這樣寫</h2>
+      <p style="margin:0;font-weight:700">開口前先寫清楚：</p>
+      <ol class="dots" style="padding-left:1.3em;margin:0;font-size:1.08em">
+        <li>寫「用台灣口音國語說」</li>
+        <li>繁中短句，8 秒約 20 字內</li>
+        <li>一鏡一人開口，台詞放引號</li>
+        <li>加「不要字幕、不要文字」</li>
+      </ol>
+      <div class="eg-bar">例：林曉晴用台灣口音國語說：「這味道好熟悉。」不要字幕。</div>
+    </div>
+    <div class="photo-col grow">
+      <div class="ph-fill" style="--op:50% 30%"><img src="assets/img/stall-dialogue.webp" alt="林曉晴在夜市攤位前開口說一句台詞"></div>
+      <div class="chip c-o" style="margin-top:.6em;padding:.55em .8em"><b style="font-size:1.15em">1 鏡 1 人·20 字內</b></div>
+      <p class="caveat">示意照片：林曉晴在夜市攤位開口說一句台詞</p>
+    </div>
+  </div>
+  <div class="pageno">5</div>
+</section>
+
+<!-- ========== 6 最多 2 版 ========== -->
+<section class="slide" id="s6" data-title="方法 ②　最多 2 版，聽口音再挑">
+  <div class="g fill" style="--c:.85fr 1.2fr;--gap:2em">
+    <div class="photo-col grow">
+      <div class="ph-fill" style="--op:50% 45%"><img src="assets/img/five-coins.webp" alt="木桌上五枚硬幣與一支手機，提醒免費點數要省著用"></div>
+      <p class="caveat">最多 2 版·先 360p</p>
+    </div>
+    <div class="stack text-first" style="justify-content:center;--gap:.8em">
+      <h2 class="title">方法 ②　最多 2 版<br>聽口音再挑</h2>
+      <p class="sub">同一句台詞最多生成 2 個版本，用耳朵挑口音。不要無限重生（以上課當天畫面為準）</p>
+      <div class="chips2">
+        <div class="chip c-o"><b>50 點</b><span>免費·每天</span></div>
+        <div class="chip c-y"><b>不累積</b><span>用不完就歸零</span></div>
+      </div>
+      <div>
+        <p style="margin:0 0 .25em"><b>這樣試最省點：</b></p>
+        <p style="margin:0;line-height:1.6">先用 Omni 1.2 的 360p 試，滿意再做 720p（官方：360p 點數約為 720p 的三分之一）<br>試聽詞：星期、企業、計程車<br>聽得懂 ≠ 口音對；2 版都不對就停手</p>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">6</div>
+</section>
+
+<!-- ========== 7 @Voice ========== -->
+<section class="slide" id="s7" data-title="方法 ③　多鏡頭用同一把聲音">
+  <div class="g fill" style="--c:1.35fr .75fr;--gap:1.6em;--ai:stretch">
+    <div class="stack text-first" style="--gap:.7em;min-height:0">
+      <h2 class="title">方法 ③　多鏡頭用同一把聲音</h2>
+      <p class="sub">同一角色多支短片，用 @Voice 引用同一把聲音（以上課當天畫面為準）</p>
+      <div class="quad">
+        <div class="card">
+          <div class="hd c-o">① 模型選 Omni Flash</div>
+          <div class="bd">語音參考只能用在 Omni Flash 的「素材生成」影片。用在其他生成方式會出錯</div>
+        </div>
+        <div class="card">
+          <div class="hd c-y">② 素材放角色圖</div>
+          <div class="bd">用「素材」放林曉晴的參考圖，背景乾淨較好。<br>@角色名只管外觀，不會鎖口音</div>
+        </div>
+        <div class="card">
+          <div class="hd c-b">③ 新增語音、試聽</div>
+          <div class="bd">新增語音 → 試聽 → 選預設聲線<br>提示詞寫 @Voice: 聲音名稱</div>
+        </div>
+        <div class="card">
+          <div class="hd c-g">④ 自訂語音（若有）</div>
+          <div class="bd">預設聲線＋文字寫風格，可試「台灣口音國語，不要大陸腔」。不保證；不能上傳錄音複製聲音</div>
+        </div>
+      </div>
+    </div>
+    <div class="photo-col grow">
+      <div class="ph-fill" style="--op:50% 20%"><img src="assets/img/lin-voice.webp" alt="林曉晴戴耳機試聽聲音，手機畫面看不清楚"></div>
+      <p class="caveat">示意照片：林曉晴試聽聲音<br>不是 Flow 畫面；以上課當天畫面為準</p>
+    </div>
+  </div>
+  <div class="pageno">7</div>
+</section>
+
+<!-- ========== 8 停手 ========== -->
+<section class="slide" id="s8" data-title="方法 ④　還是大陸腔，就停手">
+  <div class="g fill" style="--c:.72fr 1.28fr;--gap:2em">
+    <div class="bleed-l photo-col" style="--op:40% 20%">
+      <img src="assets/img/night-phone.webp" alt="晚上一位學員坐在桌前滑手機，提醒不要再燒點數">
+      <div class="cap-bar">停手，換跑道</div>
+    </div>
+    <div class="stack text-first" style="justify-content:center;--gap:.85em">
+      <h2 class="title">方法 ④　還是大陸腔，就停手</h2>
+      <p class="sub">試了 2 版還是大陸腔：不要再燒點數，換跑道</p>
+      <div class="feat">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 20.01A10 10 0 0 0 12 2zm1 5v6H7v-2h4V7h2zm-1 10.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></svg></span>
+        <div class="body">
+          <h4 class="o">不要再靠提示詞死磕</h4>
+          <p>聽得懂但像大陸腔，就改後製；一直重生只會花掉每天的免費點數</p>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="ico y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.2V20h2.8l8.3-8.3-2.8-2.8L4 17.2zm14.7-8.5c.4-.4.4-1 0-1.4l-2-2a1 1 0 0 0-1.4 0l-1.6 1.6 2.8 2.8 2.2-2z"/></svg></span>
+        <div class="body">
+          <h4 class="yl">改生成無對白影片</h4>
+          <p>提示詞寫「不要對白、不要人聲」，只留環境音；或把原片人聲靜音，聲音交給後製配</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">8</div>
+</section>
+
+<!-- ========== 9 自己錄 ========== -->
+<section class="slide" id="s9" data-title="方法 ⑤　最穩：自己錄">
+  <div class="g fill" style="--c:1.15fr 1fr;--gap:2em">
+    <div class="stack text-first" style="justify-content:center;--gap:.85em">
+      <h2 class="title">方法 ⑤　最穩：自己錄</h2>
+      <p class="sub">免費、口音最準，手機 CapCut 就能做</p>
+      <div class="feat">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg></span>
+        <div class="body">
+          <h4 class="o">自己用台灣口音錄</h4>
+          <p>靠近嘴、少回音、一句一句錄；不好意思錄，就請家人朋友幫忙</p>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="ico y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4V6zm2 12h4v1h4v-1h4v2H6v-2z"/></svg></span>
+        <div class="body">
+          <h4 class="yl">CapCut 換上新音軌</h4>
+          <p>匯出 Flow 影片 → CapCut 靜音原音軌，對齊自己錄的新音軌（CapCut 非 Google 官方工具）</p>
+        </div>
+      </div>
+    </div>
+    <div class="photo-col grow" style="gap:.7em">
+      <div class="ph-fill" style="--op:60% 30%;flex:1.1"><img src="assets/img/headphones.webp" alt="耳機與手機放在桌上，準備自己錄音"></div>
+      <figure style="margin:0;width:58%;margin-left:auto">
+        <div class="ph" style="--ar:3/4;--op:50% 18%"><img src="assets/img/lin-light.webp" alt="示範角色林曉晴面向鏡頭微笑"></div>
+        <figcaption>示範角色：林曉晴</figcaption>
+      </figure>
+      <p class="caveat" style="margin:0">口音最準的是你自己。功能以上課當天 App 畫面為準</p>
+    </div>
+  </div>
+  <div class="pageno">9</div>
+</section>
+
+<!-- ========== 10 TTS ========== -->
+<section class="slide" id="s10" data-title="方法 ⑥　TTS 配音怎麼選">
+  <h2 class="title">方法 ⑥　TTS 配音怎麼選</h2>
+  <div class="g fill" style="--c:1.45fr .7fr;--gap:1.6em;--ai:stretch">
+    <div class="stack text-first" style="min-height:0">
+      <div class="tts">
+        <div class="tts-row">
+          <span class="n">01</span>
+          <span class="nm c-o">CapCut TTS</span>
+          <span class="desc">沒有「台灣腔」分類，要逐一試聽</span>
+          <span class="lim">免費</span>
+        </div>
+        <div class="tts-row">
+          <span class="n y">02</span>
+          <span class="nm c-y">AI Studio</span>
+          <span class="desc">Google 帳號可免費試，用文字描述台灣腔</span>
+          <span class="lim">有用量限制</span>
+        </div>
+        <div class="tts-row">
+          <span class="n b">03</span>
+          <span class="nm c-b">ElevenLabs</span>
+          <span class="desc">描述第一句寫「台灣中文」較容易抽到</span>
+          <span class="lim">免費版不商用</span>
+        </div>
+        <div class="tts-row">
+          <span class="n gn">04</span>
+          <span class="nm c-g">Azure</span>
+          <span class="desc">有 zh-TW 台灣華語聲音，標示最清楚</span>
+          <span class="lim">要雲端帳號</span>
+        </div>
+        <div class="tts-row">
+          <span class="n">05</span>
+          <span class="nm c-o">Google Cloud</span>
+          <span class="desc">有 cmn-TW 台灣華語聲音，標示最清楚</span>
+          <span class="lim">要雲端帳號</span>
+        </div>
+      </div>
+      <p class="caveat">額度與條款會變，以官網與上課當天為準；Azure／Google Cloud 較適合講師備課</p>
+    </div>
+    <div class="s10-photos photo-col">
+      <figure>
+        <div class="ph" style="--ar:4/3;--op:50% 25%"><img src="assets/img/lin-tts.webp" alt="林曉晴戴耳機用手機試聽 TTS 聲音"></div>
+        <figcaption>示意：用手機試聽 TTS 聲音</figcaption>
+      </figure>
+      <figure>
+        <div class="ph" style="--ar:4/3;--op:50% 25%"><img src="assets/img/teacher-prep.webp" alt="講師戴耳機在筆電前備課，使用雲端 TTS"></div>
+        <figcaption>示意：講師用雲端 TTS 備課</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="pageno">10</div>
+</section>
+
+<!-- ========== 11 避開對嘴 ========== -->
+<section class="slide" id="s11" data-title="方法 ⑦　盡量避開對嘴">
+  <div class="g fill" style="--c:.72fr 1.28fr;--gap:2em">
+    <div class="bleed-l photo-col" style="--op:45% 20%">
+      <img src="assets/img/nightmarket-walk.webp" alt="林曉晴走在夜市裡，不開口也能演">
+      <div class="cap-bar">不開口也能演</div>
+    </div>
+    <div class="stack text-first" style="justify-content:center;--gap:.8em">
+      <h2 class="title">方法 ⑦　盡量避開對嘴</h2>
+      <p class="sub">對嘴很難一次成功；能不對嘴，就不要強迫對嘴</p>
+      <div class="feat">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z"/></svg></span>
+        <div class="body">
+          <h4 class="o">改旁白，或角色不開口</h4>
+          <p>只做表情、動作，聲音用後製旁白，口型問題就消失</p>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="ico r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 20.01A10 10 0 0 0 12 2zm5 13.6L15.6 17 12 13.4 8.4 17 7 15.6 10.6 12 7 8.4 8.4 7 12 10.6 15.6 7 17 8.4 13.4 12 17 15.6z"/></svg></span>
+        <div class="body">
+          <h4 class="rd">不要把影片傳回 Flow</h4>
+          <p>Flow 不支援編輯上傳影片裡的人聲；要換聲音，只能重生或用 CapCut 等工具</p>
+        </div>
+      </div>
+      <p class="hint-bar">一定要對嘴：縮短台詞、對齊音軌，再試電腦版 CapCut 唇形同步（以上課當天畫面為準）</p>
+    </div>
+  </div>
+  <div class="pageno">11</div>
+</section>
+
+<!-- ========== 12 錯誤 vs 修正 ========== -->
+<section class="slide" id="s12" data-title="錯誤 vs 修正提示詞">
+  <div class="s12-head-row g" style="--c:1.3fr .8fr;--gap:1.4em;--ai:center">
+    <div class="stack s12-title text-first" style="--gap:.35em">
+      <h2 class="title">錯誤 vs 修正提示詞</h2>
+      <p class="sub" style="margin:0">同一個鏡頭：林曉晴在夜市小吃攤前聞到熟悉的味道<br>改這 4 個地方，口音和台詞比較不容易跑掉</p>
+    </div>
+    <div class="photo-col s12-photo">
+      <div class="ph" style="--ar:16/9;--op:50% 40%"><img src="assets/img/sticky-notes.webp" alt="桌上彩色便條紙與筆，示意修改提示詞"></div>
+    </div>
+  </div>
+  <div class="cmp3">
+    <div>
+      <div class="hd c-o">錯誤提示詞</div>
+      <div class="bd">「她在夜市說這個味道好熟悉讓她想起小時候跟奶奶一起去吃東西的感覺好懷念…」
+        <div class="why">→ 太長、沒說話者、沒寫口音</div>
+      </div>
+    </div>
+    <div>
+      <div class="hd c-y">修正後提示詞</div>
+      <div class="bd">林曉晴（24 歲台灣女生、溫柔偏輕快）用台灣口音國語說：「這味道好熟悉。」不要字幕。
+        <div class="why">→ 一句 20 字內</div>
+      </div>
+    </div>
+    <div>
+      <div class="hd c-b">差在哪</div>
+      <div class="bd">
+        <ul class="difflist">
+          <li>鎖定聲音描述</li>
+          <li>寫「台灣口音國語」</li>
+          <li>一句 20 字內＋引號</li>
+          <li>加「不要字幕」</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">12</div>
+</section>
+
+<!-- ========== 13 課堂練習 ========== -->
+<section class="slide" id="s13" data-title="課堂練習：口音驗收">
+  <div class="g fill" style="--c:1.05fr 1fr;--gap:2em">
+    <div class="stack text-first" style="--gap:.5em;min-height:0">
+      <h2 class="title">課堂練習：口音驗收</h2>
+      <p class="sub">用固定測試句聽口音：聽得懂 ≠ 口音對</p>
+      <div class="practice">
+        <div class="prac">
+          <h4>① 「下星期一要段考。」</h4>
+          <p>聽「星期」有沒有唸成「星七」；聽寫對了，口音也可能不對</p>
+        </div>
+        <div class="prac">
+          <h4>② 長句：台北車站＋計程車</h4>
+          <p>「我要去台北車站搭計程車，順便買一杯珍奶。」TTS 試聽也用這一句</p>
+        </div>
+        <div class="prac">
+          <h4>③ 單字快速聽</h4>
+          <p>星期、企業、品質、計程車、捷運——兩岸讀音差比較明顯的詞</p>
+        </div>
+        <div class="prac">
+          <h4>④ 驗收規則</h4>
+          <p>每人最多 2 版，用耳朵挑一支；都不對就停手，改後製配音</p>
+        </div>
+      </div>
+    </div>
+    <div class="photo-col grow">
+      <div class="ph-fill" style="--op:50% 30%"><img src="assets/img/students-listening.webp" alt="幾位學員戴耳機一起聽，正在做口音驗收"></div>
+      <p class="caveat">聽口音，不是只聽懂。功能與點數以上課當天畫面為準</p>
+    </div>
+  </div>
+  <div class="pageno">13</div>
+</section>
+
+<!-- ========== 14 YouTube ========== -->
+<section class="slide" id="s14" data-title="YouTube 延伸學習（掃 QR）">
+  <h2 class="title">YouTube 延伸學習<span class="nowrap">（掃 QR）</span></h2>
+  <p class="sub">創作者實測與教學，非 Google 官方；內容以影片為準</p>
+  <div class="yt4">
+    <article class="yt-card">
+      <a class="qr-link" href="https://www.youtube.com/watch?v=jtyfflboFOA" target="_blank" rel="noopener">
+        <img src="assets/img/qr-ayu.png" alt="QR：阿玉教學網影片">
+      </a>
+      <div class="info c-o">
+        <b>阿玉教學網</b>
+        <span>Omni 1.2 中文實測</span>
+        <em>1.2 中文較自然，仍要驗收</em>
+      </div>
+      <a class="url" href="https://www.youtube.com/watch?v=jtyfflboFOA" target="_blank" rel="noopener">youtu.be/jtyfflboFOA</a>
+    </article>
+    <article class="yt-card">
+      <a class="qr-link" href="https://www.youtube.com/watch?v=nbNih5YDiU8" target="_blank" rel="noopener">
+        <img src="assets/img/qr-murray.png" alt="QR：Murray Frost 影片">
+      </a>
+      <div class="info c-y">
+        <b>Murray Frost</b>
+        <span>讓角色講指定語言</span>
+        <em>英文提示＋指定語言</em>
+      </div>
+      <a class="url" href="https://www.youtube.com/watch?v=nbNih5YDiU8" target="_blank" rel="noopener">youtu.be/nbNih5YDiU8</a>
+    </article>
+    <article class="yt-card">
+      <a class="qr-link" href="https://www.youtube.com/watch?v=N6DHpbksI6Y" target="_blank" rel="noopener">
+        <img src="assets/img/qr-sanshiba.png" alt="QR：三師爸 Sense Bar 影片">
+      </a>
+      <div class="info c-b">
+        <b>三師爸 Sense Bar</b>
+        <span>怎麼聽出口音對不對</span>
+        <em>聽「星期」，不只看聽寫</em>
+      </div>
+      <a class="url" href="https://www.youtube.com/watch?v=N6DHpbksI6Y" target="_blank" rel="noopener">youtu.be/N6DHpbksI6Y</a>
+    </article>
+    <article class="yt-card">
+      <a class="qr-link" href="https://www.youtube.com/watch?v=KHCHTCXGyug" target="_blank" rel="noopener">
+        <img src="assets/img/qr-papaya.png" alt="QR：PAPAYA 電腦教室影片">
+      </a>
+      <div class="info c-g">
+        <b>PAPAYA 電腦教室</b>
+        <span>後製配音與對嘴</span>
+        <em>配音 15:40·對嘴 18:41</em>
+      </div>
+      <a class="url" href="https://www.youtube.com/watch?v=KHCHTCXGyug" target="_blank" rel="noopener">youtu.be/KHCHTCXGyug</a>
+    </article>
+  </div>
+  <div class="pageno">14</div>
+</section>
+
+<!-- ========== 15 收尾口訣 ========== -->
+<section class="slide closing-voice" id="s15" data-title="收尾口訣：三句話記起來">
+  <div class="g fill" style="--c:1.2fr .85fr;--gap:1.6em;--ai:stretch">
+    <div class="stack text-first" style="--gap:.7em;min-height:0">
+      <h2 class="title">收尾口訣：三句話記起來</h2>
+      <div class="mantra">
+        <p class="lead">遇到語音問題，照順序檢查：</p>
+        <p class="lines">語音不像角色，就先檢查<span class="nowrap">聲音設定</span>。<br>台詞亂掉，就縮短台詞。<br>真的修不好，就後製配音。</p>
+        <p class="extra">試 2 版還是大陸腔，就停手不燒點數<br>下課前：用測試句驗收你的 2 個版本</p>
+      </div>
+      <p class="caveat">按鈕、功能與點數以上課當天畫面為準</p>
+    </div>
+    <div class="photo-col grow">
+      <div class="ph-fill" style="--op:50% 18%;border:3px solid #fff">
+        <img src="assets/img/lin-walkaway.webp" alt="林曉晴在夜市燈火中轉身微笑">
+        <div class="cap-bar">示範角色：林曉晴</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+<nav id="controls" aria-label="投影片導覽">
+  <button id="prev" type="button" aria-label="上一頁">‹ 上一頁</button>
+  <span id="counter" aria-live="polite">1 / 15</span>
+  <button id="next" type="button" aria-label="下一頁">下一頁 ›</button>
+</nav>
+<script src="js/main.js"></script>
+</body>
+</html>
